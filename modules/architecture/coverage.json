@@ -31,7 +31,7 @@
       "dir": "ltr",
       "review": "native-review-pending",
       "notice": "Editorial translation. Independent review by native English speakers is pending.",
-      "sha256": "9749de90392f07e14f872e364481895c8a09d07b0c525cd68ae4ee990f1ecb55"
+      "sha256": "1dbbf1bd195d9b6948ce07e3dba867af791b9a99ce521e5a70935c13abb2c50d"
     },
     "es": {
       "path": "modules/architecture/es.html",
@@ -39,7 +39,7 @@
       "dir": "ltr",
       "review": "native-review-pending",
       "notice": "Traducción editorial al español latinoamericano. Pendiente de revisión independiente por hablantes nativos.",
-      "sha256": "3624cc62611ef3154d678b1657dbaa6d9a62c868a80cb10fada8fb0516d83271"
+      "sha256": "6871225b1eb3cfdce15882cdc7e6b49c68a8903159ab3f55ce5ea8fdfdfbef03"
     },
     "pt-BR": {
       "path": "modules/architecture/pt-br.html",
@@ -47,7 +47,7 @@
       "dir": "ltr",
       "review": "native-review-pending",
       "notice": "Tradução editorial em português brasileiro. Ainda aguarda revisão independente por falantes nativos.",
-      "sha256": "f19acb51f9bb45512f2d09edf51bdb2a8125c30d1f4309d6144102bcc8712b50"
+      "sha256": "9f3bbb69f2b5575a42c4d0a0ca4b5249aa6bee3feab4e30b7ce3c4b3c60e241e"
     },
     "fr": {
       "path": "modules/architecture/fr.html",

@@ -48,6 +48,11 @@ def render(template, slug, language, menu, words):
     direction = "rtl" if language == "ar" else "ltr"
     home = f"index.html?lang={menu}#library"
     angels_suffix = {"ru": "", "pt-br": "-pt", "zh-hans": "-zh-Hans"}.get(slug, f"-{slug}")
+    def practice_resource(path):
+        if language in {"en", "es-419", "pt-BR"}:
+            return f"{path}?lang={language}", language, None
+        return path, "ru", 1
+
     resources = (
         ("modules/suti/suticore-2026.11.en.html", "en", 0),
         ("modules/suti/synaura-2026.11.en.html", "en", 0),
@@ -56,8 +61,8 @@ def render(template, slug, language, menu, words):
         (f"modules/synaura/guide/{slug}.html", language, 2 if slug == "yzh" else None),
         ("modules/suti/catalog.v1.json", "", 3),
         (GITHUB + "/tree/main/modules", "", 4),
-        ("verenium.html", "ru", 1),
-        ("samurai-dharma.html", "ru", 1),
+        practice_resource("verenium.html"),
+        practice_resource("samurai-dharma.html"),
         (f"suti-angels{angels_suffix}.html", language, 2 if slug == "yzh" else None),
         ("modules/synaura/manifest.json", "", 3),
         (GITHUB, "", None),
