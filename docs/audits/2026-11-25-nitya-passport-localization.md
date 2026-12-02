@@ -42,3 +42,19 @@ These are scoped technical and editorial checks. Independent language review,
 cultural review and manual assistive-technology assessment remain pending.
 The release's public deployment is checked separately against actual page and
 archive bytes and browser navigation.
+
+## Embedded section links and release recovery · 2 December 2026
+
+A direct custom-domain section URL preserved the selected language but lost
+its target when the page opened inside the unified HTML dialog. The host now
+passes a validated section ID to the document. After locale initialization,
+the document focuses and scrolls to that section. The host grants only the
+focus-without-user-activation iframe permission for a validated section URL;
+it is reset when the frame is replaced. The existing sandbox is retained.
+In-page keyboard links use
+the same focus behavior and preserve naturally focusable targets.
+
+The prior Pages run 45717438268 built and uploaded the artifact successfully,
+but deployment immediately received an empty artifact metadata response.
+The server-side cause is unknown; the logs do not establish a build defect.
+A new full release is required because that run's one-day artifact has expired.

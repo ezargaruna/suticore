@@ -33,6 +33,15 @@
     picker.add(option);
   }
 
+  function focusAnchor(id) {
+    const target = el(id);
+    if (!target) return false;
+    if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) target.tabIndex = -1;
+    target.focus({preventScroll: true});
+    target.scrollIntoView({block: "start", behavior: "instant"});
+    return true;
+  }
+
   if (framed) {
     addEventListener("keydown", event => {
       if (event.key === "Escape" && !event.defaultPrevented && document.activeElement !== picker) {
@@ -41,12 +50,10 @@
     });
     for (const link of document.querySelectorAll("a[href^='#']")) {
       link.addEventListener("click", event => {
-        const target = el(link.getAttribute("href").slice(1));
-        if (!target) return;
+        const id = link.getAttribute("href").slice(1);
+        if (!el(id)) return;
         event.preventDefault();
-        if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
-        target.focus({preventScroll: true});
-        target.scrollIntoView({block: "start", behavior: "instant"});
+        focusAnchor(id);
       });
     }
   }
@@ -155,4 +162,5 @@
   picker.value = aliases[slug] || (Object.hasOwn(names, slug) ? slug : source);
   applyTheme(root.dataset.theme);
   applyLanguage();
+  if (framed && root.dataset.auditAnchor) requestAnimationFrame(() => focusAnchor(root.dataset.auditAnchor));
 })();
